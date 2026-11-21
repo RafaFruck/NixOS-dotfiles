@@ -10,7 +10,6 @@
     desiredFlatpaks = [
       "io.github.voxelcubes.hand-tex"
       "org.libreoffice.LibreOffice"
-      "com.usebottles.bottles"
       "com.github.tchx84.Flatseal"
       "org.openshot.OpenShot"
       "io.github.ciromattia.kcc"

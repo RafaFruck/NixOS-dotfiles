@@ -377,6 +377,7 @@
           calibre
           wl-clipboard
           chromium
+          bottles
         ];
 
         programs.gh = {
