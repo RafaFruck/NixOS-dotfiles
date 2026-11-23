@@ -378,7 +378,7 @@
           wl-clipboard
           chromium
           bottles
-          stdenv
+          gcc
         ];
 
         programs.gh = {
