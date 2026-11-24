@@ -12,8 +12,8 @@
           text=${builtins.substring 1 6 globalColors.fg}ff
           match=${builtins.substring 1 6 globalColors.color2}ff  # Cor das letras que combinam na busca
           selection=${builtins.substring 1 6 globalColors.selection_bg}ff
-          selection-text=${builtins.substring 1 6 globalColors.color10}ff
-          selection-match=${builtins.substring 1 6 globalColors.color5}ff
+          selection-text=${builtins.substring 1 6 globalColors.color5}ff
+          selection-match=${builtins.substring 1 6 globalColors.color10}ff
           border=${builtins.substring 1 6 globalColors.color2}ff
       '';
     };
