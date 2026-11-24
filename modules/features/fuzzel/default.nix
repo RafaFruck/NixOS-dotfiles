@@ -8,12 +8,12 @@
       home.file.".config/fuzzel/fuzzel.ini".source = ./fuzzel.ini;
       home.file.".config/fuzzel/colors.ini".text = ''
         [colors]
-          background=${builtins.substring 1 6 globalColors.color5}cf   # Com 90% de opacidade (e6)
+          background=${builtins.substring 1 6 globalColors.bg}cf   # Com 13/16 de opacidade
           text=${builtins.substring 1 6 globalColors.fg}ff
           match=${builtins.substring 1 6 globalColors.color2}ff  # Cor das letras que combinam na busca
           selection=${builtins.substring 1 6 globalColors.selection_bg}ff
-          selection-text=${builtins.substring 1 6 globalColors.color13}ff
-          selection-match=${builtins.substring 1 6 globalColors.color10}ff
+          selection-text=${builtins.substring 1 6 globalColors.color10}ff
+          selection-match=${builtins.substring 1 6 globalColors.color5}ff
           border=${builtins.substring 1 6 globalColors.color2}ff
       '';
     };
