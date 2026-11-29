@@ -91,11 +91,11 @@
             fi
 
             if [ "$target" = "status" ]; then
-              systemctl --user list-timers hyprlock-sched.timer --no-pager
+              systemctl --user list-timers swaylock-sched.timer --no-pager
               return 0
             fi
 
-            systemctl --user stop hyprlock-sched.timer 2>/dev/null
+            systemctl --user stop swaylock-sched.timer 2>/dev/null
 
             if [ "$target" = "cancel" ]; then
               echo "Scheduled lock cancelled."
@@ -112,15 +112,15 @@
             local cmd
             local msg
             if [ "$keep_on" = true ]; then
-              cmd='playerctl -a pause; pgrep -f hyprlock >/dev/null || exec hyprlock --immediate'
+              cmd='playerctl -a pause; swaylock -f'
               msg="Screen scheduled to lock & pause media (monitors kept on) at/in $target"
             else
-              cmd='playerctl -a pause; if ! pgrep -f hyprlock >/dev/null; then hyprlock --immediate & sleep 1.5 && niri msg action power-off-monitors; wait; fi'
+              cmd='playerctl -a pause; swaylock -f && niri msg action power-off-monitors'
               msg="Screen scheduled to lock, pause media & power off at/in $target"
             fi
 
             systemd-run --user \
-              --unit=hyprlock-sched \
+              --unit=swaylock-sched \
               --collect \
               "$mode" \
               --timer-property=AccuracySec=1s \
@@ -129,7 +129,6 @@
               sh -c "$cmd" \
               && echo "$msg"
           }
-
 
         '';
       };

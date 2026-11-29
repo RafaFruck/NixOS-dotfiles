@@ -22,7 +22,6 @@
       self.nixosModules.kitty
       self.nixosModules.zsh
       self.nixosModules.waybar
-      self.nixosModules.hypr
       self.nixosModules.fuzzel
       inputs.self.nixosModules.nvim
       self.nixosModules.flatpak
@@ -196,6 +195,8 @@
       SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2dc8", MODE="0666", GROUP="users", TAG+="uaccess"
     '';
 
+    security.pam.services.swaylock = {};
+
     programs.steam = {
       enable = true;
       gamescopeSession.enable = true;
@@ -340,7 +341,6 @@
           waybar
           yazi
           ripgrep
-          hyprlock
           spotify-player
           gnome-disk-utility
           intel-gpu-tools
@@ -417,6 +417,34 @@
           options = ["--alias" "fuck"];
         };
 
+        programs.swaylock = {
+          enable = true;
+          package = pkgs.swaylock-effects;
+          settings = {
+            color = "1a1b26";
+
+            # Clock settings (matches your $TIME label)
+            clock = true;
+            timestr = "%H:%M";
+            datestr = "";
+            font = "JetBrains Mono Nerd Font";
+            font-size = 100;
+            text-color = "a9b1d6ff";
+
+            # Indicator / input styling
+            indicator = true;
+            indicator-radius = 60;
+            indicator-thickness = 6;
+            indicator-y-position = 620;
+            inside-color = "00000088";
+            ring-color = "a9b1d6ff";
+            key-hl-color = "7aa2f7ff";
+            line-color = "00000000";
+            separator-color = "00000000";
+            show-failed-attempts = true;
+          };
+        };
+
         services.playerctld.enable = true;
 
         services.udiskie = {
@@ -429,18 +457,18 @@
           events = [
             {
               event = "before-sleep";
-              command = "${pkgs.bash}/bin/sh -c '${pkgs.procps}/bin/pgrep -f hyprlock >/dev/null || ${pkgs.hyprlock}/bin/hyprlock --immediate'";
+              command = "${pkgs.swaylock-effects}/bin/swaylock -f";
             }
             {
               event = "lock";
-              command = "${pkgs.bash}/bin/sh -c '${pkgs.procps}/bin/pgrep -f hyprlock >/dev/null || ${pkgs.hyprlock}/bin/hyprlock --immediate'";
+              command = "${pkgs.swaylock-effects}/bin/swaylock -f";
             }
           ];
 
           timeouts = [
             {
               timeout = 1800;
-              command = "${pkgs.bash}/bin/sh -c '${pkgs.procps}/bin/pgrep -f hyprlock >/dev/null || ${pkgs.hyprlock}/bin/hyprlock --immediate'";
+              command = "${pkgs.swaylock-effects}/bin/swaylock -f";
             }
             {
               timeout = 1801;
