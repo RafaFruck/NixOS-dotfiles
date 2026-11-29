@@ -421,32 +421,44 @@
           enable = true;
           package = pkgs.swaylock-effects;
           settings = {
-            color = "1a1b26";
+            color = "000000";
 
-            # Clock settings (matches your $TIME label)
+            # Clock
             clock = true;
             timestr = "%H:%M";
             datestr = "";
             font = "JetBrains Mono Nerd Font";
-            font-size = 42;
-            text-color = "a9b1d6ff";
+            font-size = 100;
+            text-color = "c0caf5ff";
 
-            # Indicator / input styling
+            # Ring geometry (fits cleanly around the 100px clock)
             indicator = true;
-            indicator-radius = 120;
+            indicator-radius = 190;
             indicator-thickness = 6;
-            inside-color = "00000088";
-            ring-color = "a9b1d6ff";
-            key-hl-color = "7aa2f7ff";
             line-color = "00000000";
             separator-color = "00000000";
-            show-failed-attempts = true;
 
-            inside-ver-color = "000000ff";
-            ring-ver-color = "7aa2f7ff";
-            inside-wrong-color = "000000ff";
-            ring-wrong-color = "f7768eff";
-            text-ver-color = "a9b1d6ff";
+            # 1. Idle state (subtle dark ring, or use "00000000" to hide until typing)
+            inside-color = "00000000";
+            ring-color = "292e42ff";
+
+            # 2. Typing & Backspace flashes
+            key-hl-color = "7aa2f7ff"; # Blue flash per keypress
+            bs-hl-color = "f7768eff"; # Red flash on backspace
+
+            # 3. Cleared buffer (Esc / Ctrl+U)
+            inside-clear-color = "00000000";
+            ring-clear-color = "e0af68ff"; # Yellow ring
+            text-clear-color = "e0af68ff";
+
+            # 4. Checking password (Enter)
+            inside-ver-color = "00000000";
+            ring-ver-color = "9ece6aff"; # Green ring
+            text-ver-color = "9ece6aff";
+
+            # 5. Wrong password
+            inside-wrong-color = "00000000";
+            ring-wrong-color = "f7768eff"; # Red ring
             text-wrong-color = "f7768eff";
           };
         };
