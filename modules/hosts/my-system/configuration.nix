@@ -449,17 +449,17 @@
             # 3. Cleared buffer (Esc / Ctrl+U)
             inside-clear-color = "00000000";
             ring-clear-color = "e0af68ff"; # Yellow ring
-            text-clear-color = "e0af68ff";
+            text-clear-color = "00000000";
 
             # 4. Checking password (Enter)
             inside-ver-color = "00000000";
             ring-ver-color = "9ece6aff"; # Green ring
-            text-ver-color = "9ece6aff";
+            text-ver-color = "00000000";
 
             # 5. Wrong password
             inside-wrong-color = "00000000";
             ring-wrong-color = "f7768eff"; # Red ring
-            text-wrong-color = "f7768eff";
+            text-wrong-color = "000000000";
           };
         };
 
