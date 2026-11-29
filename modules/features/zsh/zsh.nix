@@ -61,13 +61,73 @@
 
                gcp() {
           if [ -z "$1" ]; then
-            echo "❌ Write a message!"
+            echo "Error: Write a message!"
                    return 1
           fi
           git reset --soft origin/main && \
           git commit -m "$1" && \
           git push origin main
                }
+
+                  lockat() {
+            local target=""
+            local keep_on=false
+
+            for arg in "$@"; do
+              case "$arg" in
+                --keep-on)
+                  keep_on=true
+                  ;;
+                *)
+                  target="$arg"
+                  ;;
+              esac
+            done
+
+            if [ -z "$target" ]; then
+              echo "Usage: lockat <time|duration|status|cancel> [--keep-on]"
+              echo "Examples: lockat 23:00 | lockat 15m --keep-on | lockat status | lockat cancel"
+              return 1
+            fi
+
+            if [ "$target" = "status" ]; then
+              systemctl --user list-timers hyprlock-sched.timer --no-pager
+              return 0
+            fi
+
+            systemctl --user stop hyprlock-sched.timer 2>/dev/null
+
+            if [ "$target" = "cancel" ]; then
+              echo "Scheduled lock cancelled."
+              return 0
+            fi
+
+            local mode
+            if [[ "$target" == *:* ]]; then
+              mode="--on-calendar=$target"
+            else
+              mode="--on-active=$target"
+            fi
+
+            local cmd="hyprlock & sleep 1 && niri msg action power-off-monitors"
+            local msg="Screen scheduled to lock & power off at/in $target"
+
+            if [ "$keep_on" = true ]; then
+              cmd="hyprlock"
+              msg="Screen scheduled to lock (monitors kept on) at/in $target"
+            fi
+
+            systemd-run --user \
+              --unit=hyprlock-sched \
+              --collect \
+              "$mode" \
+              --timer-property=AccuracySec=1s \
+              --setenv=WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
+              --setenv=NIRI_SOCKET="$NIRI_SOCKET" \
+              sh -c "$cmd" \
+              && echo "$msg"
+          }
+
 
         '';
       };
