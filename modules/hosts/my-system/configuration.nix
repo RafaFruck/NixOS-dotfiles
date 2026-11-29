@@ -459,7 +459,7 @@
             # 5. Wrong password
             inside-wrong-color = "00000000";
             ring-wrong-color = "f7768eff"; # Red ring
-            text-wrong-color = "000000000";
+            text-wrong-color = "f7768eff";
           };
         };
 
