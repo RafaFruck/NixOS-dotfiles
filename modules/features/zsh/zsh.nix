@@ -109,12 +109,12 @@
               mode="--on-active=$target"
             fi
 
-            local cmd="hyprlock & sleep 1 && niri msg action power-off-monitors"
-            local msg="Screen scheduled to lock & power off at/in $target"
+            local cmd="playerctl -a pause; hyprlock & sleep 1 && niri msg action power-off-monitors"
+            local msg="Screen scheduled to lock, pause media & power off at/in $target"
 
             if [ "$keep_on" = true ]; then
               cmd="hyprlock"
-              msg="Screen scheduled to lock (monitors kept on) at/in $target"
+              msg="Screen scheduled to lock & pause mmedia (monitors kept on) at/in $target"
             fi
 
             systemd-run --user \
