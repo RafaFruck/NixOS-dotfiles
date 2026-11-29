@@ -69,7 +69,7 @@
           git push origin main
                }
 
-                  lockat() {
+          lockat() {
             local target=""
             local keep_on=false
 
@@ -109,12 +109,14 @@
               mode="--on-active=$target"
             fi
 
-            local cmd="playerctl -a pause; hyprlock & sleep 1 && niri msg action power-off-monitors"
-            local msg="Screen scheduled to lock, pause media & power off at/in $target"
-
+            local cmd
+            local msg
             if [ "$keep_on" = true ]; then
-              cmd="hyprlock"
-              msg="Screen scheduled to lock & pause mmedia (monitors kept on) at/in $target"
+              cmd='playerctl -a pause; pgrep -f hyprlock >/dev/null || exec hyprlock --immediate'
+              msg="Screen scheduled to lock & pause media (monitors kept on) at/in $target"
+            else
+              cmd='playerctl -a pause; if ! pgrep -f hyprlock >/dev/null; then hyprlock --immediate & sleep 1.5 && niri msg action power-off-monitors; wait; fi'
+              msg="Screen scheduled to lock, pause media & power off at/in $target"
             fi
 
             systemd-run --user \
