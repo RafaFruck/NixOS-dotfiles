@@ -445,7 +445,7 @@
             {
               # Power off monitors 1 second later (1801 seconds)
               timeout = 1801;
-              command = "${pkgs.procps}/bin/pidof hyprlock || ${pkgs.niri}/bin/niri msg action power-off-monitors";
+              command = "${pkgs.niri}/bin/niri msg action power-off-monitors";
               resumeCommand = "${pkgs.niri}/bin/niri msg action power-on-monitors";
             }
           ];
