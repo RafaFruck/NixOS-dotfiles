@@ -428,20 +428,26 @@
             timestr = "%H:%M";
             datestr = "";
             font = "JetBrains Mono Nerd Font";
-            font-size = 100;
+            font-size = 42;
             text-color = "a9b1d6ff";
 
             # Indicator / input styling
             indicator = true;
-            indicator-radius = 60;
+            indicator-radius = 120;
             indicator-thickness = 6;
-            indicator-y-position = 620;
             inside-color = "00000088";
             ring-color = "a9b1d6ff";
             key-hl-color = "7aa2f7ff";
             line-color = "00000000";
             separator-color = "00000000";
             show-failed-attempts = true;
+
+            inside-ver-color = "000000ff";
+            ring-ver-color = "7aa2f7ff";
+            inside-wrong-color = "000000ff";
+            ring-wrong-color = "f7768eff";
+            text-ver-color = "a9b1d6ff";
+            text-wrong-color = "f7768eff";
           };
         };
 
