@@ -429,23 +429,23 @@
           events = [
             {
               event = "before-sleep";
-              command = "${pkgs.hyprlock}/bin/hyprlock";
+              command = "${pkgs.procps}/bin/pidof hyprlock || ${pkgs.hyprlock}/bin/hyprlock";
             }
             {
               event = "lock";
-              command = "${pkgs.hyprlock}/bin/hyprlock";
+              command = "${pkgs.procps}/bin/pidof hyprlock || ${pkgs.hyprlock}/bin/hyprlock";
             }
           ];
           timeouts = [
             {
               # Lock screen after 30 minutes (1800 seconds)
               timeout = 1800;
-              command = "${pkgs.hyprlock}/bin/hyprlock";
+              command = "${pkgs.procps}/bin/pidof hyprlock || ${pkgs.hyprlock}/bin/hyprlock";
             }
             {
               # Power off monitors 1 second later (1801 seconds)
               timeout = 1801;
-              command = "${pkgs.niri}/bin/niri msg action power-off-monitors";
+              command = "${pkgs.procps}/bin/pidof hyprlock || ${pkgs.niri}/bin/niri msg action power-off-monitors";
               resumeCommand = "${pkgs.niri}/bin/niri msg action power-on-monitors";
             }
           ];
