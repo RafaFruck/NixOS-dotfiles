@@ -35,7 +35,7 @@
         };
 
         shellAliases = {
-          rebuild = "cd ~/.config/nixos-flake/ && git add . && sudo nixos-rebuild switch --flake .#mySystem && sudo -u git commit -m \"Gen: \$(readlink /nix/var/nix/profiles/system | cut -d- -f2)\" && niri msg action load-config-file && cd -";
+          rebuild = "cd ~/.config/nixos-flake/ && git add . && sudo nixos-rebuild switch --flake .#mySystem && sudo -u rafafruck git commit -m \"Gen: \$(readlink /nix/var/nix/profiles/system | cut -d- -f2)\" && niri msg action load-config-file && cd -";
           ls = "eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions";
           ll = "eza --all --long --git --icons=always";
           tree = "eza --tree --icons=always";
