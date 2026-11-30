@@ -52,14 +52,14 @@ spawn-at-startup "awww-daemon"
 spawn-at-startup "qs"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "systemctl" "--user" "import-environment" "DISPLAY" "XAUTHORITY"
-spawn-at-startup "mkdir -p ~/.cache/niri && echo 'overview { zoom 0.25; backdrop-color "#16161E"; }' > ~/.cache/niri/overview-zoom.kdl"
+spawn-at-startup "mkdir -p ~/.cache/niri && echo 'overview { zoom 0.25; backdrop-color \"#16161E\"; }' > ~/.cache/niri/overview-zoom.kdl"
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 binds {
   Mod+Q { close-window; }
 
-  Mod+O { spawn "sh" "-c" "echo 'overview { zoom 0.5; backdrop-color "#16161E"; }' > ~/.cache/niri/overview-zoom.kdl && niri msg action toggle-overview"; }
+  Mod+O { spawn "sh" "-c" "echo 'overview { zoom 0.5; backdrop-color \"#16161E\"; }' > ~/.cache/niri/overview-zoom.kdl && niri msg action toggle-overview"; }
   Mod+Shift+O { spawn "~/zsh-scripts/niri-eagle-eye.sh"; }
   Mod+C { spawn "kitty" "--class" "qalc-popup" "qalc"; }
   Mod+E { spawn "kitty" "--class" "yazi-popup" "yazi"; }
