@@ -351,7 +351,7 @@
           jq
           playerctl
           zathura
-          pkgs-stable.texliveFull
+          texliveFull
           xclicker
           y-cruncher
           exfat
@@ -379,6 +379,7 @@
           chromium
           bottles
           gcc
+          gnome-boxes
         ];
 
         programs.gh = {
